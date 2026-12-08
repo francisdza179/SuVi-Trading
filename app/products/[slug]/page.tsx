@@ -265,6 +265,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps): P
                       src={image}
                       alt={product.name}
                       fill
+                      priority
+                      fetchPriority="high"
+                      quality={75}
                       className="object-contain"
                       sizes="(max-width: 1024px) 100vw, 50vw"
                     />

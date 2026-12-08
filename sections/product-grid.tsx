@@ -1,8 +1,9 @@
-'use client';
+﻿'use client';
 
 import type { ReactElement } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 
 import type { Product } from '@/lib/products';
@@ -308,10 +309,14 @@ export function ProductGrid(): ReactElement {
               <Link href={`/products/${getProductSlug(product)}`} className="block">
                 {getProductImage(product) ? (
                   <div className="relative h-40 w-full overflow-hidden bg-concrete sm:h-80">
-                    <img
+                    <Image
                       src={getProductImage(product)}
                       alt={product.name}
-                      className="h-full w-full object-cover object-top"
+                      fill
+                      loading="lazy"
+                      quality={70}
+                      className="object-cover object-top"
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   </div>
                 ) : (
@@ -325,7 +330,7 @@ export function ProductGrid(): ReactElement {
                   <h3 className="font-heading font-bold text-steel text-center leading-snug" style={{ fontSize: '12px' }}>
                     {product.name}
                   </h3>
-                  <p className="mt-1 text-center text-[10px] text-gray-500 sm:text-xs">View details →</p>
+                  <p className="mt-1 text-center text-[10px] text-gray-500 sm:text-xs">View details ΓåÆ</p>
                 </div>
               </Link>
             </div>
@@ -361,7 +366,7 @@ export function ProductGrid(): ReactElement {
                 key={`ellipsis-${idx}`}
                 className="inline-flex min-w-[2.5rem] items-center justify-center px-2 py-2 text-gray-400"
               >
-                …
+                ΓÇª
               </span>
             ) : (
               <button
@@ -408,14 +413,18 @@ export function ProductGrid(): ReactElement {
                   className="absolute right-4 top-4 text-gray-500 transition hover:text-gray-900"
                   aria-label="Close"
                 >
-                  ✕
+                  Γ£ò
                 </button>
                 <div className="relative h-80 w-full overflow-hidden rounded-xl bg-white md:h-[420px]">
                   {getProductImage(quickViewProduct) ? (
-                    <img
+                    <Image
                       src={getProductImage(quickViewProduct)}
                       alt={quickViewProduct.name}
-                      className="h-full w-full object-contain"
+                      fill
+                      loading="lazy"
+                      quality={75}
+                      className="object-contain"
+                      sizes="(max-width: 768px) 100vw, 420px"
                     />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center text-sm text-gray-400">
@@ -445,7 +454,7 @@ export function ProductGrid(): ReactElement {
                     </div>
                     <div className="flex gap-2">
                       <dt className="shrink-0 font-bold text-gray-900">Availability:</dt>
-                      <dd className="min-w-0 truncate">In stock — ready for UAE dispatch</dd>
+                      <dd className="min-w-0 truncate">In stock ΓÇö ready for UAE dispatch</dd>
                     </div>
                     {quickViewSpecs.map((spec) => (
                       <div key={spec.key} className="flex gap-2" title={`${spec.key}: ${spec.value}`}>
@@ -559,7 +568,7 @@ export function ProductGrid(): ReactElement {
                 onClick={() => setShowAllFaqs((prev) => !prev)}
                 className="btn-outline inline-flex items-center gap-2"
               >
-                {showAllFaqs ? 'Show Less' : 'View All FAQs'} <span aria-hidden="true">{showAllFaqs ? '↑' : '↓'}</span>
+                {showAllFaqs ? 'Show Less' : 'View All FAQs'} <span aria-hidden="true">{showAllFaqs ? 'Γåæ' : 'Γåô'}</span>
               </button>
             </div>
           )}
